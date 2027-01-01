@@ -33,78 +33,50 @@ Work continues in this order:
 
 ## Algorithms
 
-All 49 algorithms, finished and planned. A link means the code and notes are ready.
+13 of 49 algorithms are ready.
 
-### Divide and Conquer
-- [Binary Search](DivideAndConquer/BinarySearch/README.md): find a value in sorted data quickly
-- [Merge Sort](DivideAndConquer/MergeSort/README.md): stable sorting with guaranteed O(n log n)
-- [Quick Sort](DivideAndConquer/QuickSort/README.md): fast in-place sorting
-- [Strassen's Matrix Multiplication](DivideAndConquer/StrassensMatrixMultiplication/README.md): multiply large matrices with fewer multiplications
-- [Karatsuba Algorithm](DivideAndConquer/KaratsubaAlgorithm/README.md): multiply very large numbers
-- [Closest Pair of Points](DivideAndConquer/ClosestPairofPoints/README.md): find the two nearest points
+### Ready now
 
-### Dynamic Programming
-- [Fibonacci Sequence](DynamicProgramming/BasicDP/Fibonacci/README.md): the first example of storing results
-- [Climbing Stairs](DynamicProgramming/BasicDP/ClimbingStairs/README.md): count the ways to reach the top
-- [House Robber](DynamicProgramming/BasicDP/HouseRobber/README.md): choose the best non-neighbouring values
-- [0/1 Knapsack](DynamicProgramming/KnapsackPattern/ZeroOneKnapsack/README.md): get the most value within a weight limit
-- [Unbounded Knapsack](DynamicProgramming/KnapsackPattern/UnboundedKnapsack/README.md): the same, with items that can be reused
-- [Subset Sum Problem](DynamicProgramming/KnapsackPattern/SubsetSum/README.md): check whether some numbers add up to a target
-- [Partition Equal Subset Sum](DynamicProgramming/KnapsackPattern/PartitionEqualSubsetSum/README.md): split numbers into two halves with equal sums
+Each name opens its explanation, and "Code" opens the Python file.
 
-Planned, String DP:
-- Longest Common Subsequence (LCS)
-- Longest Common Substring
-- Edit Distance (Levenshtein Distance)
-- Palindrome Partitioning
+#### [Divide and Conquer](DivideAndConquer/README.md)
 
-Planned, Grid / Matrix DP:
-- Unique Paths
-- Minimum Path Sum
-- Maximum Path Sum
+| Algorithm | What it does | Code |
+|---|---|---|
+| [Binary Search](DivideAndConquer/BinarySearch/README.md) | Find a value in sorted data quickly | [Code](DivideAndConquer/BinarySearch/BinarySearchAlgo.py) |
+| [Merge Sort](DivideAndConquer/MergeSort/README.md) | Stable sorting with guaranteed O(n log n) | [Code](DivideAndConquer/MergeSort/MergeSortAlgo.py) |
+| [Quick Sort](DivideAndConquer/QuickSort/README.md) | Fast in-place sorting | [Code](DivideAndConquer/QuickSort/QuickSortAlgo.py) |
+| [Strassen's Matrix Multiplication](DivideAndConquer/StrassensMatrixMultiplication/README.md) | Multiply large matrices with fewer multiplications | [Code](DivideAndConquer/StrassensMatrixMultiplication/StrassensMatrixMultiplicationAlgo.py) |
+| [Karatsuba Algorithm](DivideAndConquer/KaratsubaAlgorithm/README.md) | Multiply very large numbers | [Code](DivideAndConquer/KaratsubaAlgorithm/KaratsubaAlgorithmAlgo.py) |
+| [Closest Pair of Points](DivideAndConquer/ClosestPairofPoints/README.md) | Find the two nearest points | [Code](DivideAndConquer/ClosestPairofPoints/ClosestPairofPoints.py) |
 
-Planned, Sequence DP:
-- Longest Increasing Subsequence (LIS)
-- Maximum Subarray (Kadane’s Algorithm)
+#### [Dynamic Programming](DynamicProgramming/README.md)
 
-Planned, Advanced DP:
-- Matrix Chain Multiplication
-- Coin Change
-- Rod Cutting Problem
-- Longest Palindromic Subsequence
+| Algorithm | What it does | Code |
+|---|---|---|
+| [Fibonacci Sequence](DynamicProgramming/BasicDP/Fibonacci/README.md) | The first example of storing results | [Code](DynamicProgramming/BasicDP/Fibonacci/FibonacciAlgo.py) |
+| [Climbing Stairs](DynamicProgramming/BasicDP/ClimbingStairs/README.md) | Count the ways to reach the top | [Code](DynamicProgramming/BasicDP/ClimbingStairs/ClimbingStairsAlgo.py) |
+| [House Robber](DynamicProgramming/BasicDP/HouseRobber/README.md) | Choose the best non-neighbouring values | [Code](DynamicProgramming/BasicDP/HouseRobber/HouseRobberAlgo.py) |
+| [0/1 Knapsack](DynamicProgramming/KnapsackPattern/ZeroOneKnapsack/README.md) | Get the most value within a weight limit | [Code](DynamicProgramming/KnapsackPattern/ZeroOneKnapsack/ZeroOneKnapsackAlgo.py) |
+| [Unbounded Knapsack](DynamicProgramming/KnapsackPattern/UnboundedKnapsack/README.md) | The same, with items that can be reused | [Code](DynamicProgramming/KnapsackPattern/UnboundedKnapsack/UnboundedKnapsackAlgo.py) |
+| [Subset Sum Problem](DynamicProgramming/KnapsackPattern/SubsetSum/README.md) | Check whether some numbers add up to a target | [Code](DynamicProgramming/KnapsackPattern/SubsetSum/SubsetSumAlgo.py) |
+| [Partition Equal Subset Sum](DynamicProgramming/KnapsackPattern/PartitionEqualSubsetSum/README.md) | Split numbers into two halves with equal sums | [Code](DynamicProgramming/KnapsackPattern/PartitionEqualSubsetSum/PartitionEqualSubsetSumAlgo.py) |
 
-### [Greedy Algorithms](GreedyAlgorithms/README.md) (planned)
-- Activity Selection
-- Fractional Knapsack
-- Huffman Coding
-- Job Sequencing with Deadlines
+### Coming soon
 
-### [Backtracking](Backtracking/README.md) (planned)
-- Permutations and Combinations
-- N-Queens
-- Sudoku Solver
-- Rat in a Maze
-- Graph Coloring
+These have no code yet. Each group links to its overview page.
 
-### [Graph Algorithms](GraphAlgorithms/README.md) (planned)
-- Breadth-First Search
-- Depth-First Search
-- Topological Sort
-- Dijkstra's Algorithm
-- Bellman-Ford Algorithm
-- Floyd-Warshall Algorithm
-- Kruskal's Algorithm
-- Prim's Algorithm
-
-### [Branch and Bound](BranchAndBound/README.md) (planned)
-- 0/1 Knapsack (Branch and Bound)
-- Travelling Salesman Problem
-- Job Assignment Problem
-
-### [String Matching](StringMatching/README.md) (planned)
-- Naive String Search
-- Rabin-Karp Algorithm
-- Knuth-Morris-Pratt (KMP) Algorithm
+| Group | Algorithms |
+|---|---|
+| [Dynamic Programming](DynamicProgramming/README.md): String DP | Longest Common Subsequence, Longest Common Substring, Edit Distance, Palindrome Partitioning |
+| [Dynamic Programming](DynamicProgramming/README.md): Grid / Matrix DP | Unique Paths, Minimum Path Sum, Maximum Path Sum |
+| [Dynamic Programming](DynamicProgramming/README.md): Sequence DP | Longest Increasing Subsequence, Maximum Subarray (Kadane’s Algorithm) |
+| [Dynamic Programming](DynamicProgramming/README.md): Advanced DP | Matrix Chain Multiplication, Coin Change, Rod Cutting Problem, Longest Palindromic Subsequence |
+| [Greedy Algorithms](GreedyAlgorithms/README.md) | Activity Selection, Fractional Knapsack, Huffman Coding, Job Sequencing with Deadlines |
+| [Backtracking](Backtracking/README.md) | Permutations and Combinations, N-Queens, Sudoku Solver, Rat in a Maze, Graph Coloring |
+| [Graph Algorithms](GraphAlgorithms/README.md) | Breadth-First Search, Depth-First Search, Topological Sort, Dijkstra's Algorithm, Bellman-Ford Algorithm, Floyd-Warshall Algorithm, Kruskal's Algorithm, Prim's Algorithm |
+| [Branch and Bound](BranchAndBound/README.md) | 0/1 Knapsack (Branch and Bound), Travelling Salesman Problem, Job Assignment Problem |
+| [String Matching](StringMatching/README.md) | Naive String Search, Rabin-Karp Algorithm, Knuth-Morris-Pratt (KMP) Algorithm |
 
 ## Getting started
 
