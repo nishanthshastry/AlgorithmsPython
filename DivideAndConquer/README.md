@@ -2,7 +2,12 @@
 
 # Divide And Conquer
 
-**Divide and Conquer** algorithm is a problem-solving strategy that involves.
+**Status:** 6 of 6 algorithms ready. A link means the code and notes are ready; the others are planned.
+
+**Divide and Conquer** is a problem-solving strategy that splits a problem into smaller independent problems, solves them and joins their answers.
+
+## How it works
+
 - **Divide** Phase : Break the given problem into smaller sub-problems.
 - **Conquer** Phase : Solve the smaller sub-problems.
 - **Combine** Phase : Use the solutions of smaller sub-problems to find the overall result.
@@ -24,4 +29,6 @@ The running time is usually described by a recurrence, T(n) = a T(n/b) + f(n): a
 | [Karatsuba Algorithm](KaratsubaAlgorithm/README.md) | Multiply large numbers | Beats long multiplication | O(n<sup>1.585</sup>) |
 | [Closest Pair of Points](ClosestPairofPoints/README.md) | Find the two nearest points | Avoids comparing every pair | O(n log n) |
 
-**Suggested order**: follow the table from top to bottom for searching and sorting first. The last three show how a clever combine step reduces the work.
+## Study order
+
+Follow the table from top to bottom for searching and sorting first. The last three show how a clever combine step reduces the work.

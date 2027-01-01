@@ -2,6 +2,8 @@
 
 # Closest Pair of Points
 
+Given a set of points on a plane, find the two that are closest to each other.
+
 ## Why it matters
 
 Comparing every pair of n points takes O(n<sup>2</sup>) time. Divide and conquer brings this down to O(n log n), because only a few points near the dividing line need to be checked across the two halves.
@@ -11,7 +13,7 @@ Comparing every pair of n points takes O(n<sup>2</sup>) time. Divide and conquer
 - Collision detection in games and simulations
 - Clustering and geographic data
 
-## Closest Pair of Points - Divide And Conquer phases
+## How it works
 
 *Before the algorithm starts sort the points by x-coordinate.*
 
@@ -57,15 +59,15 @@ Comparing every pair of n points takes O(n<sup>2</sup>) time. Divide and conquer
     - For each point in S, check at most the next 7 points in S (this is a geometric property proved in CLRS).
     - Update the minimum if a closer pair is found in the strip.
 
+## Complexity
+
 **Time complexity**: The time complexity of Closest pair of Points algorithm is **O(n log n)**.
 - Sorting by x and y at the start is O(n log n).
 - Each recursive level splits in half and merging takes O(n) (processing the strip).
 - There are O(logn) levels, so overall:
     - T(n) = 2T(n/2) + O(n) ⟹ T(n) = O(n log n) (by Master Theorem).
 
-### NOTE 1 - The code implements the above algorithm along with python based concepts for better working and efficient code
-
-### NOTE 2 - The algorithm and concepts are referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
+**Space complexity**: O(n) for the sorted lists.
 
 ## Walkthrough
 
@@ -79,8 +81,9 @@ Points: (2,3), (12,30), (40,50), (5,1), (12,10), (3,4)
 
 ## Things to know
 
-- **Space**: O(n) for the sorted lists.
 - **In this code**: pass at least two points.
+- The code implements the above algorithm along with python based concepts for better working and efficient code
+- The algorithm and concepts are referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
 
 ## Example Run
 

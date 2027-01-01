@@ -2,6 +2,8 @@
 
 # Quick Sort
 
+Given a list of numbers, put them in ascending order, in place, by splitting them around a pivot value.
+
 ## Why it matters
 
 Quick Sort sorts inside the original array, without the extra arrays Merge Sort needs, and is usually very fast in practice. Its partition step is also useful on its own.
@@ -10,7 +12,7 @@ Quick Sort sorts inside the original array, without the extra arrays Merge Sort 
 - General-purpose sorting in many language libraries, usually in a hybrid form such as introsort
 - Quickselect, which finds the k-th smallest element without sorting everything
 
-## Quick Sort - Divide And Conquer phases
+## How it works
 
 - **Divide** Phase: Choose a pivot and partition the array into two sub-arrays elements <= pivot and elements > pivot, placing the pivot in its correct position.
 - **Conquer** Phase: Recursively apply Quick Sort to the left and right sub-arrays.
@@ -41,13 +43,13 @@ Quick Sort sorts inside the original array, without the extra arrays Merge Sort 
     return i + 1
 ```
 
+## Complexity
+
 **Time complexity**: The time complexity of Quick Sort,
 - Average Case: **O(n log n)**
 - Worst Case: **O(n<sup>2</sup>)**
 
-### NOTE - The code implements the above algorithm along with python based concepts for better working and efficient code
-
-(_Ref geeksforgeeks link_ - _[https://www.geeksforgeeks.org/quick-sort-algorithm/](https://www.geeksforgeeks.org/quick-sort-algorithm/)_)
+**Space complexity**: O(log n) call stack on average, O(n) in the worst case.
 
 ## Walkthrough
 
@@ -63,8 +65,8 @@ Then sort `[3, 1]` and `[9, 7]` the same way, which gives `[1, 3, 4, 7, 9]`.
 
 ## Things to know
 
-- **Space**: O(log n) call stack on average, O(n) in the worst case.
 - **Worst case**: this code always picks the last element as the pivot, so already sorted input is the worst case. With Python's default recursion limit, sorting 1000 already sorted numbers raises `RecursionError`. Choosing a random pivot makes this very unlikely.
+- The code implements the above algorithm along with python based concepts for better working and efficient code
 
 ## Example Run
 
@@ -119,3 +121,7 @@ Sorry that was an incorrect input - please type 'Qsort' or 'exit' to stop.
 
 Enter 'Qsort' or 'exit' choice : exit
 ```
+
+## References
+
+- (_Ref geeksforgeeks link_ - _[https://www.geeksforgeeks.org/quick-sort-algorithm/](https://www.geeksforgeeks.org/quick-sort-algorithm/)_)

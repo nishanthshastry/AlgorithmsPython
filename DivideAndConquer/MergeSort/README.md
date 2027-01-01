@@ -2,6 +2,8 @@
 
 # Merge Sort
 
+Given a list of numbers, put them in ascending order by sorting each half and merging the two sorted halves.
+
 ## Why it matters
 
 Simple methods such as bubble sort or insertion sort take O(n<sup>2</sup>) time. Merge Sort guarantees O(n log n) for any input, and it is stable: equal elements keep their original order.
@@ -11,7 +13,7 @@ Simple methods such as bubble sort or insertion sort take O(n<sup>2</sup>) time.
 - Sorting linked lists
 - Timsort, the algorithm behind Python's `sorted()`, is built on merging
 
-## Merge Sort - Divide And Conquer phases
+## How it works
 
 - **Divide** Phase: Divide the list or array recursively into two halves until it can no more be divided.
 - **Conquer** Phase: Each subarray is sorted individually using the merge sort algorithm.
@@ -54,6 +56,8 @@ Simple methods such as bubble sort or insertion sort take O(n<sup>2</sup>) time.
         Merge(A, p, q, r)
 ```
 
+## Complexity
+
 **Time complexity**: The time complexity of Merge Sort is **O(n log n)** (_applies to both average and worst-case scenarios_)
 
 _Recursive nature_: Merge Sort works by recursively dividing the input array into halves until single elements are reached, then merging the sorted halves back together. <br/>
@@ -61,9 +65,7 @@ _Merge operation_: The key step is the "merge" operation, where two sorted subar
 _Logarithmic divisions_: Since the array is divided in half at each recursive step, the number of levels in the recursion tree is log(n). <br/> <br/>
 Therefore, the overall time complexity is **O(n log n)** because we perform O(n) operations at each of the log(n) levels of recursion.
 
-### NOTE - The code implements the above algorithm along with python based concepts for better working and efficient code
-
-(_Ref stackoverflow link_ - _[https://stackoverflow.com/questions/71311126/mergesort-resulting-in-error-in-clrs-3rd-edition](https://stackoverflow.com/questions/71311126/mergesort-resulting-in-error-in-clrs-3rd-edition)_)
+**Space complexity**: O(n) for the temporary left and right arrays.
 
 ## Walkthrough
 
@@ -77,8 +79,8 @@ Therefore, the overall time complexity is **O(n log n)** because we perform O(n)
 
 ## Things to know
 
-- **Space**: O(n) for the temporary left and right arrays.
 - **In this code**: the ranges are half-open, so `merge_sort(a, p, r)` sorts `a[p:r]` and is first called with `r = len(a)`. The pseudocode above uses the CLRS convention, where `r` is included.
+- The code implements the above algorithm along with python based concepts for better working and efficient code
 
 ## Example Run
 
@@ -133,3 +135,7 @@ Sorry that was an incorrect input - please type 'Msort' or 'exit' to stop.
 
 Enter 'Msort' or 'exit' choice : exit
 ```
+
+## References
+
+- (_Ref stackoverflow link_ - _[https://stackoverflow.com/questions/71311126/mergesort-resulting-in-error-in-clrs-3rd-edition](https://stackoverflow.com/questions/71311126/mergesort-resulting-in-error-in-clrs-3rd-edition)_)

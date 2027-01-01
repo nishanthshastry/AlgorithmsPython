@@ -2,6 +2,8 @@
 
 # Binary Search
 
+Given a sorted list and a value, find the position of that value, or report that it is not there.
+
 ## Why it matters
 
 Looking for a value one element at a time takes up to n comparisons. If the data is sorted, binary search needs only about log<sub>2</sub>n: around 20 for a million elements.
@@ -11,13 +13,11 @@ Looking for a value one element at a time takes up to n comparisons. If the data
 - `git bisect`, which finds the commit that introduced a bug
 - Finding the first or last position that satisfies a condition, through Python's `bisect` module
 
-## Binary Search - Divide And Conquer phases
+## How it works
 
 - **Divide** Phase: In binary search, the "divide" step involves calculating the middle index of the current search space and comparing the target value to the element at that index.
 - **Conquer** Phase: Based on the comparison, the algorithm "conquers" by narrowing the search space to either the left or right half of the array, depending on whether the target is smaller or larger than the middle element.
 - **Combine** Phase: Since the search space is repeatedly halved, the algorithm quickly converges to the target value or determines that it is not present in the array.
-
-### NOTE - The array must be sorted for binary search to work efficiently. 
 
 ## Algorithm
 
@@ -55,7 +55,11 @@ Looking for a value one element at a time takes up to n comparisons. If the data
     endif
 ```
 
-**Time complexity**: Binary search has a logarithmic time complexity **O(log n)** which makes it significantly faster than linear search for large datasets. 
+## Complexity
+
+**Time complexity**: Binary search has a logarithmic time complexity **O(log n)** which makes it significantly faster than linear search for large datasets.
+
+**Space complexity**: O(1) for the iterative approach, O(log n) call stack for the recursive one.
 
 ## Walkthrough
 
@@ -68,8 +72,8 @@ Search for 10 in `[1, 2, 4, 10, 11]`:
 
 ## Things to know
 
-- **Space**: O(1) for the iterative approach, O(log n) call stack for the recursive one.
 - **In this code**: both functions call `sorted()` first, so you can pass an unsorted list. That costs O(n log n) on every call, including every recursive call, so the O(log n) bound applies to the search itself. The returned position refers to the sorted list.
+- The array must be sorted for binary search to work efficiently.
 
 ## Example Run
 

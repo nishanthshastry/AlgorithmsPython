@@ -2,6 +2,8 @@
 
 # Karatsuba Algorithm
 
+Given two large integers, compute their product with fewer digit multiplications than long multiplication.
+
 ## Why it matters
 
 Long multiplication of two n-digit numbers takes O(n<sup>2</sup>) single-digit multiplications. Karatsuba replaces 4 half-size multiplications with 3, which matters when numbers have hundreds or thousands of digits.
@@ -10,7 +12,7 @@ Long multiplication of two n-digit numbers takes O(n<sup>2</sup>) single-digit m
 - Big integer arithmetic: CPython uses it to multiply large `int` values
 - Cryptography, which works with very large numbers
 
-## Karatsuba Algorithm - Divide And Conquer phases
+## How it works
 
 - **Divide** Phase: Split the input numbers into smaller parts.
     - Given two `n`-digit numbers `X` and `Y`, split them as follows:
@@ -55,6 +57,8 @@ Long multiplication of two n-digit numbers takes O(n<sup>2</sup>) single-digit m
     return P1 * 10^(2m) + (P3 - P1 - P2) * 10^m + P2
 ```
 
+## Complexity
+
 **Time complexity**: 
 
 The **recurrence relation** for Karatsuba is:
@@ -66,14 +70,6 @@ Using the **Master Theorem**, the solution is:
 O(n<sup>log<sub>2</sub>3</sup>) ≈ O(n<sup>1.585</sup>)
 
 This is **faster than traditional O(n²) multiplication** and is useful for **large number multiplications**.
-
-### NOTE 1 - The code implements the above algorithm along with python based concepts for better working and efficient code
-
-### NOTE 2 - The algorithm and concepts are completely referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
-
-(_Ref GeeksforGeeks link 1_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/)_)
-
-(_Ref GeeksforGeeks link 2_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/)_)
 
 ## Walkthrough
 
@@ -90,6 +86,8 @@ Multiply 1234 by 5678, so A = 12, B = 34, C = 56, D = 78 and m = 2:
 ## Things to know
 
 - **In this code**: `karatsuba` is meant for non-negative integers, and `karatsuba_Optimized` handles the sign.
+- The code implements the above algorithm along with python based concepts for better working and efficient code
+- The algorithm and concepts are completely referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
 
 ## Example Run
 
@@ -132,3 +130,8 @@ Sorry that was an incorrect input - please type 'KMultiply' or 'exit' to stop.
 
 Enter 'KMultiply' 'NegativeMultiply' or 'exit' choice : exit
 ```
+
+## References
+
+- (_Ref GeeksforGeeks link 1_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/)_)
+- (_Ref GeeksforGeeks link 2_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/)_)

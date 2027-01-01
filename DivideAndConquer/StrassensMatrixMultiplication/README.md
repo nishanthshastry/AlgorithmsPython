@@ -2,6 +2,8 @@
 
 # Strassen's Matrix Multiplication
 
+Given two square matrices A and B, compute their product C = A x B with fewer multiplications than the usual method.
+
 ## Why it matters
 
 The usual way to multiply two n x n matrices takes O(n<sup>3</sup>) time. Splitting them into quarters needs 8 smaller multiplications. Strassen showed that 7 are enough, which lowers the exponent to about 2.81.
@@ -12,7 +14,7 @@ The usual way to multiply two n x n matrices takes O(n<sup>3</sup>) time. Splitt
 
 For small matrices the usual method is faster, because Strassen does many extra additions.
 
-## Strassen's Matrix Multiplication - Divide And Conquer phases
+## How it works
 
 - **Divide** Phase: Split each input matrix into four equal-sized submatrices.
 - **Conquer** Phase: Recursively compute 7 intermediate matrix multiplications using Strassen's formulas.
@@ -44,6 +46,8 @@ For small matrices the usual method is faster, because Strassen does many extra 
     endif
 ```
 
+## Complexity
+
 **Time complexity**: Strassen's algorithm follows the recurrence relation,
 
 <p align="center"> T(n) = 7T(n/2) + O(n²) </p>
@@ -54,7 +58,29 @@ Using the <strong>Master Theorem</strong>, the complexity is,
 
 This is an improvement over the traditional <code>O(n³)</code> complexity.
 
-#### Explanation of the Code
+## Walkthrough
+
+For A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]:
+
+| Product | Calculation | Value |
+|---|---|---|
+| M1 | (1 + 4)(5 + 8) | 65 |
+| M2 | (3 + 4)(5) | 35 |
+| M3 | (1)(6 - 8) | -2 |
+| M4 | (4)(7 - 5) | 8 |
+| M5 | (1 + 2)(8) | 24 |
+| M6 | (3 - 1)(5 + 6) | 22 |
+| M7 | (2 - 4)(7 + 8) | -30 |
+
+C11 = 19, C12 = 22, C21 = 43, C22 = 50, so the result is [[19, 22], [43, 50]].
+
+## Things to know
+
+- **Requirement**: this code uses NumPy (`pip install numpy`).
+- The code implements the above algorithm along with python based concepts for better working and efficient code
+- The algorithm and concepts are completely referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
+
+### Explanation of the code
 
 **strassen** function:
 - Recursively divides matrices into four submatrices.
@@ -67,7 +93,8 @@ This is an improvement over the traditional <code>O(n³)</code> complexity.
 **strassen_multiply** function:
 - Pads non-power-of-2 matrices and removes padding after computation.
 
-### NOTE 1
+### Padding
+
 "**pads**" means adding extra rows and/or columns filled with zeros to a matrix to make its dimensions a power of 2.
 
 **Why Padding is Needed?** <br/>
@@ -75,7 +102,7 @@ Strassen's algorithm requires the matrix size to be a power of 2 (e.g., 2x2, 4x4
 efficient recursive division. If the input matrix has a size that is not a power of 2, padding is used
 to adjust the size before performing the multiplication.
 
-##### Example of Padding
+#### Example of Padding
 
 Suppose you have a `3x3` matrix: <br/>
 <p align="center"> 
@@ -99,7 +126,7 @@ Now the matrix size is a power of 2 (`4x4`), making it suitable for Strassen's r
 - Padding is added to make the matrix size a 4x4 matrix.
 - The final result after padding is displayed.
 
-##### In the Code,
+#### In the Code,
 In the function **strassen_multiply**(), padding is done using,
 ```bash
 A_pad = np.pad(A, ((0, m - n), (0, m - n)), mode='constant')
@@ -111,34 +138,10 @@ A_pad = np.pad(A, ((0, m - n), (0, m - n)), mode='constant')
 
 After the multiplication, the extra padded rows and columns are removed to restore the original matrix size.
 
-##### Key Points About Padding,
+#### Key Points About Padding,
 - **Purpose**: Ensures Strassen's algorithm works correctly for non-power-of-2 matrices.
 - **Effect**: Additional zeros do not affect the multiplication result.
 - **Removal**: Padding is removed after multiplication to return the correct-sized result.
-
-### NOTE 2 - The code implements the above algorithm along with python based concepts for better working and efficient code
-
-### NOTE 3 - The algorithm and concepts are completely referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
-
-## Walkthrough
-
-For A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]:
-
-| Product | Calculation | Value |
-|---|---|---|
-| M1 | (1 + 4)(5 + 8) | 65 |
-| M2 | (3 + 4)(5) | 35 |
-| M3 | (1)(6 - 8) | -2 |
-| M4 | (4)(7 - 5) | 8 |
-| M5 | (1 + 2)(8) | 24 |
-| M6 | (3 - 1)(5 + 6) | 22 |
-| M7 | (2 - 4)(7 + 8) | -30 |
-
-C11 = 19, C12 = 22, C21 = 43, C22 = 50, so the result is [[19, 22], [43, 50]].
-
-## Things to know
-
-- **Requirement**: this code uses NumPy (`pip install numpy`).
 
 ## Example Run
 

@@ -16,7 +16,7 @@ Fibonacci is the usual first example of dynamic programming. The plain recursion
 - The same pattern of reusing earlier results appears in most DP problems
 - Fibonacci numbers appear in Fibonacci heaps, Fibonacci search and the analysis of the Euclidean algorithm
 
-## Fibonacci - Dynamic Programming phases
+## How it works
 
 - **Divide** Phase: Break F(n) into the smaller sub-problems F(n - 1) and F(n - 2). These overlap, since both need F(n - 3), F(n - 4) and so on.
 - **Conquer** Phase: Solve each sub-problem, either recursively (top-down) or iteratively (bottom-up), down to the base cases F(0) and F(1).
@@ -67,6 +67,8 @@ This is the baseline. It solves the same sub-problems again and again.
     return dp[n]
 ```
 
+## Complexity
+
 **Time and space complexity**:
 
 | Approach | Time | Space |
@@ -76,10 +78,6 @@ This is the baseline. It solves the same sub-problems again and again.
 | Tabulation | O(n) | O(n) |
 
 These count each addition as one step.
-
-### NOTE 1 - The recursive approach becomes very slow as n grows, so use it only for small values of n
-
-### NOTE 2 - Memoization is limited by Python's recursion limit (1000 by default), so n = 1000 raises `RecursionError`. Use tabulation for large values of n
 
 ## Walkthrough
 
@@ -100,6 +98,11 @@ Tabulation fills the table once, from left to right:
 | i | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
 | dp[i] | 0 | 1 | 1 | 2 | 3 | 5 |
+
+## Things to know
+
+- The recursive approach becomes very slow as n grows, so use it only for small values of n
+- Memoization is limited by Python's recursion limit (1000 by default), so n = 1000 raises `RecursionError`. Use tabulation for large values of n
 
 ## Example Run
 

@@ -20,7 +20,7 @@ Climbing Stairs shows how to turn a counting question into a recurrence: look at
 - Counting the ways to tile a strip with pieces of length 1 and 2
 - Counting the ways to decode a message or make up a total from fixed step sizes
 
-## Climbing Stairs - Dynamic Programming phases
+## How it works
 
 - **Divide** Phase: Break ways(n) into the smaller sub-problems ways(n - 1) and ways(n - 2). These overlap, since both need ways(n - 3), ways(n - 4) and so on.
 - **Conquer** Phase: Solve each sub-problem, either recursively (top-down) or iteratively (bottom-up), down to the base cases ways(0) and ways(1).
@@ -71,6 +71,8 @@ This is the baseline. It solves the same sub-problems again and again.
     return dp[n]
 ```
 
+## Complexity
+
 **Time and space complexity**:
 
 | Approach | Time | Space |
@@ -81,10 +83,6 @@ This is the baseline. It solves the same sub-problems again and again.
 
 These count each addition as one step.
 
-### NOTE 1 - The recursive approach becomes very slow as n grows, so use it only for small values of n
-
-### NOTE 2 - Memoization is limited by Python's recursion limit (1000 by default), so n = 1000 raises `RecursionError`. Use tabulation for large values of n
-
 ## Walkthrough
 
 Tabulation for n = 4:
@@ -94,6 +92,11 @@ Tabulation for n = 4:
 | dp[i] | 1 | 1 | 2 | 3 | 5 |
 
 The 5 ways to climb 4 stairs are 1+1+1+1, 1+1+2, 1+2+1, 2+1+1 and 2+2.
+
+## Things to know
+
+- The recursive approach becomes very slow as n grows, so use it only for small values of n
+- Memoization is limited by Python's recursion limit (1000 by default), so n = 1000 raises `RecursionError`. Use tabulation for large values of n
 
 ## Example Run
 

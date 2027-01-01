@@ -18,7 +18,7 @@ House Robber introduces choosing: at every step you either take an item or skip 
 - Scheduling jobs when two neighbouring time slots cannot both be booked
 - A first step toward the take-or-skip choice in the Knapsack problems
 
-## House Robber - Dynamic Programming phases
+## How it works
 
 - **Divide** Phase: Break the choice at each house into two smaller sub-problems, robbing it or skipping it. These overlap, since different choices lead to the same later house.
 - **Conquer** Phase: Solve each sub-problem, either recursively (top-down) or iteratively (bottom-up).
@@ -72,6 +72,8 @@ Here dp[i] is the most money that can be taken from the first i houses.
     return dp[n]
 ```
 
+## Complexity
+
 **Time and space complexity** (n = number of houses):
 
 | Approach | Time | Space |
@@ -79,10 +81,6 @@ Here dp[i] is the most money that can be taken from the first i houses.
 | Recursive | O(2<sup>n</sup>) upper bound, about O(1.618<sup>n</sup>) | O(n) call stack |
 | Memoization | O(n) | O(n) |
 | Tabulation | O(n) | O(n) |
-
-### NOTE 1 - The recursive approach becomes very slow as the number of houses grows, so use it only for short lists
-
-### NOTE 2 - Memoization is limited by Python's recursion limit (1000 by default), and a list of about 2000 houses raises `RecursionError`. Use tabulation for long lists
 
 ## Walkthrough
 
@@ -92,6 +90,11 @@ Tabulation for houses [2, 7, 9, 3, 1], where dp[i] is the best total for the fir
 |---|---|---|---|---|---|---|
 | House money | | 2 | 7 | 9 | 3 | 1 |
 | dp[i] | 0 | 2 | 7 | 11 | 11 | 12 |
+
+## Things to know
+
+- The recursive approach becomes very slow as the number of houses grows, so use it only for short lists
+- Memoization is limited by Python's recursion limit (1000 by default), and a list of about 2000 houses raises `RecursionError`. Use tabulation for long lists
 
 ## Example Run
 
