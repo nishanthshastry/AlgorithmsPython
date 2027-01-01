@@ -2,13 +2,18 @@ import os
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from helpers import ROOT
 
 
 class MainProgramTests(unittest.TestCase):
-    def test_every_main_starts_and_exits(self):
-        programs = sorted(ROOT.rglob("main.py"))
+    def test_main_starts_and_exits(self):
+        folders = os.environ.get("ALGORITHM_FOLDERS")
+        if folders:
+            programs = [Path(folder) / "main.py" for folder in folders.split(os.pathsep)]
+        else:
+            programs = sorted(ROOT.rglob("main.py"))
         self.assertTrue(programs)
         for program in programs:
             with self.subTest(program=str(program.relative_to(ROOT))):
