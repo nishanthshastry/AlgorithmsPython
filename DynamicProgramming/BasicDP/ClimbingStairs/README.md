@@ -1,3 +1,5 @@
+[Home](../../../README.md) · [Dynamic Programming](../../README.md)
+
 # Climbing Stairs
 
 You are climbing a staircase with n steps. Each move takes either 1 step or 2 steps. In how many different ways can you reach the top?
@@ -9,6 +11,14 @@ The last move is either 1 step (from stair n - 1) or 2 steps (from stair n - 2),
 ways(0) = 1, ways(1) = 1, ways(n) = ways(n - 1) + ways(n - 2)
 
 This is the Fibonacci sequence shifted by one: ways(n) = F(n + 1).
+
+## Why it matters
+
+Climbing Stairs shows how to turn a counting question into a recurrence: look at the last move, and add up the ways of reaching each position it could have come from.
+
+**Where the idea is used**
+- Counting the ways to tile a strip with pieces of length 1 and 2
+- Counting the ways to decode a message or make up a total from fixed step sizes
 
 ## Climbing Stairs - Dynamic Programming phases
 
@@ -74,6 +84,16 @@ These count each addition as one step.
 ### NOTE 1 - The recursive approach becomes very slow as n grows, so use it only for small values of n
 
 ### NOTE 2 - Memoization is limited by Python's recursion limit (1000 by default), so n = 1000 raises `RecursionError`. Use tabulation for large values of n
+
+## Walkthrough
+
+Tabulation for n = 4:
+
+| i | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| dp[i] | 1 | 1 | 2 | 3 | 5 |
+
+The 5 ways to climb 4 stairs are 1+1+1+1, 1+1+2, 1+2+1, 2+1+1 and 2+2.
 
 ## Example Run
 

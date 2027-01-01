@@ -1,3 +1,5 @@
+[Home](../../../README.md) · [Dynamic Programming](../../README.md)
+
 # Fibonacci Sequence
 
 The Fibonacci sequence starts with 0 and 1, and every later number is the sum of the two before it:
@@ -5,6 +7,14 @@ The Fibonacci sequence starts with 0 and 1, and every later number is the sum of
 F(0) = 0, F(1) = 1, F(n) = F(n - 1) + F(n - 2)
 
 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...
+
+## Why it matters
+
+Fibonacci is the usual first example of dynamic programming. The plain recursion repeats the same work: computing F(30) that way takes about 2.7 million calls, while storing the results needs only 31 different values.
+
+**Where the idea is used**
+- The same pattern of reusing earlier results appears in most DP problems
+- Fibonacci numbers appear in Fibonacci heaps, Fibonacci search and the analysis of the Euclidean algorithm
 
 ## Fibonacci - Dynamic Programming phases
 
@@ -70,6 +80,26 @@ These count each addition as one step.
 ### NOTE 1 - The recursive approach becomes very slow as n grows, so use it only for small values of n
 
 ### NOTE 2 - Memoization is limited by Python's recursion limit (1000 by default), so n = 1000 raises `RecursionError`. Use tabulation for large values of n
+
+## Walkthrough
+
+Plain recursion for F(5) makes 15 calls, computing F(3) twice and F(2) three times:
+
+```text
+F(5)
+├── F(4)
+│   ├── F(3)
+│   └── F(2)
+└── F(3)
+    ├── F(2)
+    └── F(1)
+```
+
+Tabulation fills the table once, from left to right:
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| dp[i] | 0 | 1 | 1 | 2 | 3 | 5 |
 
 ## Example Run
 

@@ -1,4 +1,15 @@
+[Home](../../README.md) · [Divide and Conquer](../README.md)
+
 # Merge Sort
+
+## Why it matters
+
+Simple methods such as bubble sort or insertion sort take O(n<sup>2</sup>) time. Merge Sort guarantees O(n log n) for any input, and it is stable: equal elements keep their original order.
+
+**Where it is used**
+- Sorting data too large to fit in memory (external sorting)
+- Sorting linked lists
+- Timsort, the algorithm behind Python's `sorted()`, is built on merging
 
 ## Merge Sort - Divide And Conquer phases
 
@@ -53,6 +64,21 @@ Therefore, the overall time complexity is **O(n log n)** because we perform O(n)
 ### NOTE - The code implements the above algorithm along with python based concepts for better working and efficient code
 
 (_Ref stackoverflow link_ - _[https://stackoverflow.com/questions/71311126/mergesort-resulting-in-error-in-clrs-3rd-edition](https://stackoverflow.com/questions/71311126/mergesort-resulting-in-error-in-clrs-3rd-edition)_)
+
+## Walkthrough
+
+```text
+[38, 27, 43, 3]
+[38, 27]    [43, 3]         divide
+[38] [27]   [43] [3]        divide until one element is left
+[27, 38]    [3, 43]         merge
+[3, 27, 38, 43]             merge
+```
+
+## Things to know
+
+- **Space**: O(n) for the temporary left and right arrays.
+- **In this code**: the ranges are half-open, so `merge_sort(a, p, r)` sorts `a[p:r]` and is first called with `r = len(a)`. The pseudocode above uses the CLRS convention, where `r` is included.
 
 ## Example Run
 

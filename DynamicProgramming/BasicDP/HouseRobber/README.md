@@ -1,3 +1,5 @@
+[Home](../../../README.md) · [Dynamic Programming](../../README.md)
+
 # House Robber
 
 Houses stand in a row, and each holds some money. A robber cannot rob two houses that are next to each other. What is the most money the robber can take?
@@ -7,6 +9,14 @@ For houses [2, 7, 9, 3, 1] the answer is 12, by robbing the houses holding 2, 9 
 At house i there are two choices: rob it and move on to house i + 2, or skip it and move on to house i + 1.
 
 best(i) = max(houses[i] + best(i + 2), best(i + 1)), and best(i) = 0 once i is past the last house
+
+## Why it matters
+
+House Robber introduces choosing: at every step you either take an item or skip it, and taking it rules out its neighbour. Picking the largest house each time does not work. For [2, 3, 2] it takes 3, while the best answer is 4.
+
+**Where the idea is used**
+- Scheduling jobs when two neighbouring time slots cannot both be booked
+- A first step toward the take-or-skip choice in the Knapsack problems
 
 ## House Robber - Dynamic Programming phases
 
@@ -73,6 +83,15 @@ Here dp[i] is the most money that can be taken from the first i houses.
 ### NOTE 1 - The recursive approach becomes very slow as the number of houses grows, so use it only for short lists
 
 ### NOTE 2 - Memoization is limited by Python's recursion limit (1000 by default), and a list of about 2000 houses raises `RecursionError`. Use tabulation for long lists
+
+## Walkthrough
+
+Tabulation for houses [2, 7, 9, 3, 1], where dp[i] is the best total for the first i houses:
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| House money | | 2 | 7 | 9 | 3 | 1 |
+| dp[i] | 0 | 2 | 7 | 11 | 11 | 12 |
 
 ## Example Run
 

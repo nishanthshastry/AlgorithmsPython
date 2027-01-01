@@ -1,4 +1,15 @@
+[Home](../../README.md) · [Divide and Conquer](../README.md)
+
 # Closest Pair of Points
+
+## Why it matters
+
+Comparing every pair of n points takes O(n<sup>2</sup>) time. Divide and conquer brings this down to O(n log n), because only a few points near the dividing line need to be checked across the two halves.
+
+**Where it is used**
+- Air and sea traffic control, to find the two craft closest to each other
+- Collision detection in games and simulations
+- Clustering and geographic data
 
 ## Closest Pair of Points - Divide And Conquer phases
 
@@ -55,6 +66,21 @@
 ### NOTE 1 - The code implements the above algorithm along with python based concepts for better working and efficient code
 
 ### NOTE 2 - The algorithm and concepts are referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
+
+## Walkthrough
+
+Points: (2,3), (12,30), (40,50), (5,1), (12,10), (3,4)
+
+1. Sort by x: (2,3), (3,4), (5,1), (12,10), (12,30), (40,50).
+2. Split into a left half (first three) and a right half (last three).
+3. The closest pair on the left is (2,3) and (3,4), at distance 1.414. On the right it is (12,10) and (12,30), at distance 20.
+4. So d = 1.414. Check the strip of points within d of x = 12: nothing closer is found.
+5. Answer: (2,3) and (3,4).
+
+## Things to know
+
+- **Space**: O(n) for the sorted lists.
+- **In this code**: pass at least two points.
 
 ## Example Run
 

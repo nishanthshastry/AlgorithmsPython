@@ -1,4 +1,14 @@
+[Home](../../README.md) · [Divide and Conquer](../README.md)
+
 # Quick Sort
+
+## Why it matters
+
+Quick Sort sorts inside the original array, without the extra arrays Merge Sort needs, and is usually very fast in practice. Its partition step is also useful on its own.
+
+**Where it is used**
+- General-purpose sorting in many language libraries, usually in a hybrid form such as introsort
+- Quickselect, which finds the k-th smallest element without sorting everything
 
 ## Quick Sort - Divide And Conquer phases
 
@@ -11,13 +21,13 @@
 **Algorithm QuickSort** (A, p, r)
 ```bash
     if p < r then
-        q = Partition(A, q, r)
+        q = Partition(A, p, r)
         QuickSort(A, p, q-1)
         QuickSort(A, q+1, r)
     endif
 ```
 
-**Algorithm Partition** (A, q, r)
+**Algorithm Partition** (A, p, r)
 ```bash
     x = A[r]
     i = p - 1
@@ -32,12 +42,29 @@
 ```
 
 **Time complexity**: The time complexity of Quick Sort,
-- Average Case: **(n log n)**
+- Average Case: **O(n log n)**
 - Worst Case: **O(n<sup>2</sup>)**
 
 ### NOTE - The code implements the above algorithm along with python based concepts for better working and efficient code
 
 (_Ref geeksforgeeks link_ - _[https://www.geeksforgeeks.org/quick-sort-algorithm/](https://www.geeksforgeeks.org/quick-sort-algorithm/)_)
+
+## Walkthrough
+
+Partition `[3, 7, 1, 9, 4]` with the last element, 4, as the pivot:
+
+```text
+[3, 7, 1, 9, 4]     pivot = 4
+[3, 1, 7, 9, 4]     the values smaller than 4 are moved to the front
+[3, 1, 4, 9, 7]     the pivot is swapped into its final position
+```
+
+Then sort `[3, 1]` and `[9, 7]` the same way, which gives `[1, 3, 4, 7, 9]`.
+
+## Things to know
+
+- **Space**: O(log n) call stack on average, O(n) in the worst case.
+- **Worst case**: this code always picks the last element as the pivot, so already sorted input is the worst case. With Python's default recursion limit, sorting 1000 already sorted numbers raises `RecursionError`. Choosing a random pivot makes this very unlikely.
 
 ## Example Run
 

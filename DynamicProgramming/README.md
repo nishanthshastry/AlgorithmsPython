@@ -1,3 +1,5 @@
+[Home](../README.md)
+
 # Dynamic Programming
 
 **Dynamic Programming** is a problem-solving strategy that involves breaking a problem into smaller overlapping sub-problems, solving each sub-problem once, and storing their results to avoid redundant computations.
@@ -20,31 +22,76 @@
     - Builds a table step-by-step
     - More efficient in terms of function call overhead
 
-The Algorithms covered here are,
-- Basic / Foundation DP
-    - Fibonacci Sequence
-    - Climbing Stairs
-    - House Robber
-- Knapsack Pattern
-    - 0/1 Knapsack
-    - Unbounded Knapsack
-    - Subset Sum Problem
-    - Partition Equal Subset Sum
-- String DP
-    - Longest Common Subsequence (LCS)
-    - Longest Common Substring
-    - Edit Distance (Levenshtein Distance)
-    - Palindrome Partitioning
-- Grid / Matrix DP
-    - Unique Paths
-    - Minimum Path Sum
-    - Maximum Path Sum
-- Sequence DP
-    - Longest Increasing Subsequence (LIS)
-    - Maximum Subarray (Kadane’s Algorithm)
-- Advanced DP
-    - Matrix Chain Multiplication
-    - Coin Change (Minimum Coins / Number of Ways)
-    - Rod Cutting Problem
-    - Longest Palindromic Subsequence
+## When to use it
 
+Use Dynamic Programming when a problem has:
+- **Overlapping sub-problems**: the same smaller problem is needed many times.
+- **Optimal substructure**: the best answer is built from the best answers to smaller problems.
+
+A useful routine: define what one state means, write the recurrence, set the base cases, then decide the order in which to fill the table.
+
+## Algorithms
+
+The Algorithms covered here are listed below. A link means the code and notes are ready; the others are planned.
+
+### Basic / Foundation DP
+
+Learn states, recurrences and base cases.
+
+| Algorithm | Problem it solves | Why you need it |
+|---|---|---|
+| [Fibonacci Sequence](BasicDP/Fibonacci/README.md) | Compute the n-th Fibonacci number | Shows why storing results matters |
+| [Climbing Stairs](BasicDP/ClimbingStairs/README.md) | Count the ways to climb n stairs | Turns counting into a recurrence |
+| [House Robber](BasicDP/HouseRobber/README.md) | Largest sum with no two neighbours | Introduces take-or-skip choices |
+
+### Knapsack Pattern
+
+Choose items under a limit.
+
+| Algorithm | Problem it solves | Why you need it |
+|---|---|---|
+| 0/1 Knapsack | Most value within a weight limit, each item used once | Budgeting and resource allocation |
+| Unbounded Knapsack | Same, with items reusable | Shows how reuse changes the recurrence |
+| Subset Sum Problem | Can some numbers add up to a target? | Base for many yes/no selection problems |
+| Partition Equal Subset Sum | Split numbers into two equal halves | Load balancing |
+
+### String DP
+
+Compare and analyse text.
+
+| Algorithm | Problem it solves | Why you need it |
+|---|---|---|
+| Longest Common Subsequence (LCS) | Longest sequence shared by two strings, gaps allowed | File diff tools, DNA comparison |
+| Longest Common Substring | Longest unbroken shared piece | Finding copied text |
+| Edit Distance (Levenshtein Distance) | Fewest edits to turn one string into another | Spell checking, fuzzy search |
+| Palindrome Partitioning | Fewest cuts so every piece is a palindrome | Practice with DP over intervals |
+
+### Grid / Matrix DP
+
+Move through a grid.
+
+| Algorithm | Problem it solves | Why you need it |
+|---|---|---|
+| Unique Paths | Count routes across a grid | Simplest two-dimensional table |
+| Minimum Path Sum | Cheapest route across a grid | Route and cost planning |
+| Maximum Path Sum | Most rewarding route across a grid | Game and reward optimisation |
+
+### Sequence DP
+
+Find the best part of a sequence.
+
+| Algorithm | Problem it solves | Why you need it |
+|---|---|---|
+| Longest Increasing Subsequence (LIS) | Longest rising sequence, gaps allowed | Trend analysis, patience sorting |
+| Maximum Subarray (Kadane’s Algorithm) | Largest sum of neighbouring elements | Best period of gain in a time series |
+
+### Advanced DP
+
+Harder states and choices.
+
+| Algorithm | Problem it solves | Why you need it |
+|---|---|---|
+| Matrix Chain Multiplication | Cheapest order to multiply a chain of matrices | Query and computation planning |
+| Coin Change (Minimum Coins / Number of Ways) | Make an amount from given coins | Payment systems, counting combinations |
+| Rod Cutting Problem | Cut a rod for the most profit | Cutting raw material with least waste |
+| Longest Palindromic Subsequence | Longest palindrome hidden in a string | Bioinformatics |

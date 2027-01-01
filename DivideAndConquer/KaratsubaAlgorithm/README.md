@@ -1,4 +1,14 @@
+[Home](../../README.md) · [Divide and Conquer](../README.md)
+
 # Karatsuba Algorithm
+
+## Why it matters
+
+Long multiplication of two n-digit numbers takes O(n<sup>2</sup>) single-digit multiplications. Karatsuba replaces 4 half-size multiplications with 3, which matters when numbers have hundreds or thousands of digits.
+
+**Where it is used**
+- Big integer arithmetic: CPython uses it to multiply large `int` values
+- Cryptography, which works with very large numbers
 
 ## Karatsuba Algorithm - Divide And Conquer phases
 
@@ -22,7 +32,8 @@
 
 - **Merge (_Combine_)** Phase: Reconstruct the final product using the recursive results.<br/>
     Using the **Karatsuba formula**:
-        XY = 10<sup>2m</sup> * P1 + 10<sup>m</sup> * (P3 - P1 - P2) + P2
+
+    XY = 10<sup>2m</sup> * P1 + 10<sup>m</sup> * (P3 - P1 - P2) + P2
 
     - 10<sup>(2m)</sup> * P1 shifts the high part (A*C) to the correct place.
     - 10<sup>m</sup> * (P3 - P1 - P2) calculates the middle terms efficiently.
@@ -60,9 +71,25 @@ This is **faster than traditional O(n²) multiplication** and is useful for **la
 
 ### NOTE 2 - The algorithm and concepts are completely referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
 
-(_Ref stackoverflow link 1_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/)_)
+(_Ref GeeksforGeeks link 1_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-using-divide-and-conquer-algorithm/)_)
 
-(_Ref stackoverflow link 2_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/)_)
+(_Ref GeeksforGeeks link 2_ - _[https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/](https://www.geeksforgeeks.org/dsa/karatsuba-algorithm-for-fast-multiplication-of-large-decimal-numbers-represented-as-strings/)_)
+
+## Walkthrough
+
+Multiply 1234 by 5678, so A = 12, B = 34, C = 56, D = 78 and m = 2:
+
+| Step | Calculation | Value |
+|---|---|---|
+| P1 = A x C | 12 x 56 | 672 |
+| P2 = B x D | 34 x 78 | 2652 |
+| P3 = (A + B)(C + D) | 46 x 134 | 6164 |
+| Middle term | 6164 - 672 - 2652 | 2840 |
+| Result | 672 x 10<sup>4</sup> + 2840 x 10<sup>2</sup> + 2652 | 7006652 |
+
+## Things to know
+
+- **In this code**: `karatsuba` is meant for non-negative integers, and `karatsuba_Optimized` handles the sign.
 
 ## Example Run
 

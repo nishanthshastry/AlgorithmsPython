@@ -1,4 +1,15 @@
+[Home](../../README.md) · [Divide and Conquer](../README.md)
+
 # Binary Search
+
+## Why it matters
+
+Looking for a value one element at a time takes up to n comparisons. If the data is sorted, binary search needs only about log<sub>2</sub>n: around 20 for a million elements.
+
+**Where it is used**
+- Looking up a record by key in sorted data, such as a database index
+- `git bisect`, which finds the commit that introduced a bug
+- Finding the first or last position that satisfies a condition, through Python's `bisect` module
 
 ## Binary Search - Divide And Conquer phases
 
@@ -14,50 +25,51 @@
 
 **Algorithm BinarySearch** (Array, low, high, element)
 ```bash
-   while low <= high:
-       mid = low + (high - low) // 2
-       if Array[mid] == element then
+    while low <= high
+        mid = low + (high - low) // 2
+        if Array[mid] == element then
             return mid
-       else
-        if Array[mid] < element then
-                low = mid + 1
+        else if Array[mid] < element then
+            low = mid + 1        // ignore the left half
+        else
+            high = mid - 1       // ignore the right half
         endif
-       else
-            high = mid - 1
-       endif
-   endWhile
-   return “Element Not Present”
+    endwhile
+    return "Element Not Present"
 ```
-
-Line 3 - Check if element is present at middle position <br/>
-Line 6 - If element is greater, ignore left half <br/>
-Line 9 - If element is smaller, ignore right half <br/>
 
 ### Recursive Approach
 
 **Algorithm BinarySearch** (Array, low, high, element)
 ```bash
-    if high >= low then
-        mid = low + (high - low) // 2
-        if Array[mid] == element then
-            return mid
-        else 
-            if Array[mid] > element then
-                return binarySearch(Array, low, mid-1, element)
-            endif
-        else
-            return binarySearch(Array, mid + 1, high, element)
-        endif
+    if low > high then
+        return "Element Not Present"
+    endif
+    mid = low + (high - low) // 2
+    if Array[mid] == element then
+        return mid
+    else if Array[mid] > element then
+        return BinarySearch(Array, low, mid - 1, element)     // left half
     else
-       return “Element Not Present”
+        return BinarySearch(Array, mid + 1, high, element)    // right half
     endif
 ```
 
-Line 3 - Check if element is present at the middle itself <br/>
-Line 6 - If element is smaller than middle element, then it can only be present in left subarray <br/>
-Line 9 - Else Condition -> the element can only be present in right subarray <br/>
-
 **Time complexity**: Binary search has a logarithmic time complexity **O(log n)** which makes it significantly faster than linear search for large datasets. 
+
+## Walkthrough
+
+Search for 10 in `[1, 2, 4, 10, 11]`:
+
+| Step | low | high | mid | Array[mid] | Decision |
+|---|---|---|---|---|---|
+| 1 | 0 | 4 | 2 | 4 | 4 < 10, search the right half |
+| 2 | 3 | 4 | 3 | 10 | Found at position 3 |
+
+## Things to know
+
+- **Space**: O(1) for the iterative approach, O(log n) call stack for the recursive one.
+- **In this code**: both functions call `sorted()` first, so you can pass an unsorted list. That costs O(n log n) on every call, including every recursive call, so the O(log n) bound applies to the search itself. The returned position refers to the sorted list.
 
 ## Example Run
 

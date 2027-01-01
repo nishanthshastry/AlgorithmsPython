@@ -1,4 +1,16 @@
+[Home](../../README.md) · [Divide and Conquer](../README.md)
+
 # Strassen's Matrix Multiplication
+
+## Why it matters
+
+The usual way to multiply two n x n matrices takes O(n<sup>3</sup>) time. Splitting them into quarters needs 8 smaller multiplications. Strassen showed that 7 are enough, which lowers the exponent to about 2.81.
+
+**Where it is used**
+- Multiplying large dense matrices
+- A classic example that a method which looks optimal can still be improved
+
+For small matrices the usual method is faster, because Strassen does many extra additions.
 
 ## Strassen's Matrix Multiplication - Divide And Conquer phases
 
@@ -107,6 +119,26 @@ After the multiplication, the extra padded rows and columns are removed to resto
 ### NOTE 2 - The code implements the above algorithm along with python based concepts for better working and efficient code
 
 ### NOTE 3 - The algorithm and concepts are completely referenced from the textbook "*Introduction to Algorithms 3rd edition* by - *Cormen, Leiserson, Rivest and Stein (CLRS)*"
+
+## Walkthrough
+
+For A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]:
+
+| Product | Calculation | Value |
+|---|---|---|
+| M1 | (1 + 4)(5 + 8) | 65 |
+| M2 | (3 + 4)(5) | 35 |
+| M3 | (1)(6 - 8) | -2 |
+| M4 | (4)(7 - 5) | 8 |
+| M5 | (1 + 2)(8) | 24 |
+| M6 | (3 - 1)(5 + 6) | 22 |
+| M7 | (2 - 4)(7 + 8) | -30 |
+
+C11 = 19, C12 = 22, C21 = 43, C22 = 50, so the result is [[19, 22], [43, 50]].
+
+## Things to know
+
+- **Requirement**: this code uses NumPy (`pip install numpy`).
 
 ## Example Run
 
