@@ -74,7 +74,7 @@ These count each addition as one step.
 ## Example Run
 
 ```bash
-cd DynamicProgramming/Fibonacci
+cd DynamicProgramming/BasicDP/Fibonacci
 ```
 
 ```bash
