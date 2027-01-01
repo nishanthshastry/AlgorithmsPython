@@ -16,7 +16,7 @@ Knowing a technique is more useful than memorising single solutions. This reposi
 | Technique | Core idea | Use it when | Progress |
 |---|---|---|---|
 | [Divide and Conquer](DivideAndConquer/README.md) | Split into independent parts, solve each, combine | Sub-problems do not overlap | 6 of 6 |
-| [Dynamic Programming](DynamicProgramming/README.md) | Solve each sub-problem once and store the result | Sub-problems repeat | 8 of 20 |
+| [Dynamic Programming](DynamicProgramming/README.md) | Solve each sub-problem once and store the result | Sub-problems repeat | 11 of 20 |
 | [Greedy Algorithms](GreedyAlgorithms/README.md) | Take the best choice now | A local best choice is safe | 0 of 4 (planned) |
 | [Backtracking](Backtracking/README.md) | Try, check, and undo | You search for arrangements that obey rules | 0 of 5 (planned) |
 | [Graph Algorithms](GraphAlgorithms/README.md) | Explore vertices and edges | Data is a network of links | 0 of 8 (planned) |
@@ -27,13 +27,13 @@ Knowing a technique is more useful than memorising single solutions. This reposi
 
 Work continues in this order:
 
-1. **Now**: Dynamic Programming, working through String DP (Longest Common Substring is next)
-2. **Then**: the rest of Dynamic Programming (Grid, Sequence and Advanced DP)
+1. **Now**: Dynamic Programming, working through Grid / Matrix DP (Unique Paths is next)
+2. **Then**: the rest of Dynamic Programming (Sequence and Advanced DP)
 3. **Later**: Greedy Algorithms, Backtracking, Graph Algorithms, Branch and Bound, String Matching
 
 ## Algorithms
 
-14 of 49 algorithms are ready.
+17 of 49 algorithms are ready.
 
 ### Ready now
 
@@ -62,6 +62,9 @@ Each name opens its explanation, and "Code" opens the Python file.
 | [Subset Sum Problem](DynamicProgramming/KnapsackPattern/SubsetSum/README.md) | Check whether some numbers add up to a target | [Code](DynamicProgramming/KnapsackPattern/SubsetSum/SubsetSumAlgo.py) |
 | [Partition Equal Subset Sum](DynamicProgramming/KnapsackPattern/PartitionEqualSubsetSum/README.md) | Split numbers into two halves with equal sums | [Code](DynamicProgramming/KnapsackPattern/PartitionEqualSubsetSum/PartitionEqualSubsetSumAlgo.py) |
 | [Longest Common Subsequence](DynamicProgramming/StringDP/LongestCommonSubsequence/README.md) | Find the longest sequence shared by two strings | [Code](DynamicProgramming/StringDP/LongestCommonSubsequence/LongestCommonSubsequenceAlgo.py) |
+| [Longest Common Substring](DynamicProgramming/StringDP/LongestCommonSubstring/README.md) | Find the longest unbroken text shared by two strings | [Code](DynamicProgramming/StringDP/LongestCommonSubstring/LongestCommonSubstringAlgo.py) |
+| [Edit Distance](DynamicProgramming/StringDP/EditDistance/README.md) | Find the fewest edits that turn one string into another | [Code](DynamicProgramming/StringDP/EditDistance/EditDistanceAlgo.py) |
+| [Palindrome Partitioning](DynamicProgramming/StringDP/PalindromePartitioning/README.md) | Split a string into palindromes with the fewest cuts | [Code](DynamicProgramming/StringDP/PalindromePartitioning/PalindromePartitioningAlgo.py) |
 
 ### Coming soon
 
@@ -69,7 +72,6 @@ These have no code yet. Each group links to its overview page.
 
 | Group | Algorithms |
 |---|---|
-| [Dynamic Programming](DynamicProgramming/README.md): String DP | Longest Common Substring, Edit Distance, Palindrome Partitioning |
 | [Dynamic Programming](DynamicProgramming/README.md): Grid / Matrix DP | Unique Paths, Minimum Path Sum, Maximum Path Sum |
 | [Dynamic Programming](DynamicProgramming/README.md): Sequence DP | Longest Increasing Subsequence, Maximum Subarray (Kadane’s Algorithm) |
 | [Dynamic Programming](DynamicProgramming/README.md): Advanced DP | Matrix Chain Multiplication, Coin Change, Rod Cutting Problem, Longest Palindromic Subsequence |
