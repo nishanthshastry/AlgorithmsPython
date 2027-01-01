@@ -1,4 +1,4 @@
-"""Work out which algorithm folders a push or pull request added or modified.
+"""Work out which algorithm folders a pull request added or modified.
 
 The commit to compare against is read from BASE_SHA. Every algorithm is
 selected when it is empty (a manual or local run) or cannot be compared.
@@ -32,13 +32,8 @@ def git(*args):
 def changed_files(base):
     """Files changed since base, or None if that cannot be worked out."""
     try:
-        if set(base) == {"0"}:  # first push of a branch
-            default = os.environ.get("DEFAULT_BRANCH", "master")
-            base = git("merge-base", f"origin/{default}", "HEAD").strip()
-            if base == git("rev-parse", "HEAD").strip():
-                return None
         output = git("diff", "--name-only", "--no-renames", "-z", f"{base}...HEAD")
-    except subprocess.CalledProcessError:  # for example, after a force push
+    except subprocess.CalledProcessError:  # for example, an unknown commit
         return None
     return [ROOT / name for name in output.split("\0") if name]
 

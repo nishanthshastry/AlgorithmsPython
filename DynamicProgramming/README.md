@@ -2,7 +2,7 @@
 
 # Dynamic Programming
 
-**Status:** 7 of 20 algorithms ready. A link means the code and notes are ready; the others are planned.
+**Status:** 11 of 20 algorithms ready. A link means the code and notes are ready; the others are planned.
 
 **Dynamic Programming** is a problem-solving strategy that involves breaking a problem into smaller overlapping sub-problems, solving each sub-problem once, and storing their results to avoid redundant computations.
 
@@ -63,10 +63,10 @@ Compare and analyse text.
 
 | Algorithm | Problem it solves | Why you need it | Time |
 |---|---|---|---|
-| Longest Common Subsequence (LCS) | Longest sequence shared by two strings, gaps allowed | File diff tools, DNA comparison | - |
-| Longest Common Substring | Longest unbroken shared piece | Finding copied text | - |
-| Edit Distance (Levenshtein Distance) | Fewest edits to turn one string into another | Spell checking, fuzzy search | - |
-| Palindrome Partitioning | Fewest cuts so every piece is a palindrome | Practice with DP over intervals | - |
+| [Longest Common Subsequence (LCS)](StringDP/LongestCommonSubsequence/README.md) | Longest sequence shared by two strings, gaps allowed | File diff tools, DNA comparison | O(mn) |
+| [Longest Common Substring](StringDP/LongestCommonSubstring/README.md) | Longest unbroken shared piece | Finding copied text | O(mn) |
+| [Edit Distance (Levenshtein Distance)](StringDP/EditDistance/README.md) | Fewest edits to turn one string into another | Spell checking, fuzzy search | O(mn) |
+| [Palindrome Partitioning](StringDP/PalindromePartitioning/README.md) | Fewest cuts so every piece is a palindrome | Practice with DP over intervals | O(n<sup>2</sup>) |
 
 ### Grid / Matrix DP
 
