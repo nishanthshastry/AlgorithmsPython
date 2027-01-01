@@ -1,8 +1,8 @@
 name: Tests
 
 on:
-  push:
   pull_request:
+    branches: [master]
   workflow_dispatch:  # a manual run checks every algorithm
 
 permissions:
@@ -10,8 +10,7 @@ permissions:
 
 env:
   # the commit to compare against, used to find added or modified algorithms
-  BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+  BASE_SHA: ${{ github.event.pull_request.base.sha }}
 
 jobs:
   test:
